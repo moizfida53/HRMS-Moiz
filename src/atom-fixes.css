@@ -1,0 +1,6 @@
+.atom-track-one .orbit-node{animation:atom-counter-one 18s linear infinite!important}
+.atom-track-two .orbit-node{animation:atom-counter-two 24s linear infinite!important}
+.atom-track-three .orbit-node{animation:atom-counter-three 28s linear infinite!important}
+@keyframes atom-counter-one{to{transform:translate(-50%,-50%) rotate(-360deg)}}
+@keyframes atom-counter-two{to{transform:translate(-50%,-50%) rotate(360deg)}}
+@keyframes atom-counter-three{to{transform:translate(-50%,-50%) rotate(-360deg)}}

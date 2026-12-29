@@ -1,0 +1,37 @@
+.reference-feature-list.reveal,.reference-dashboard.reveal{opacity:1;transform:none}
+.reference-feature-list.is-shifting .reference-card{animation:none}
+.hero-cursor{top:27%}
+.hero-spacer{height:8px}
+.hero-product-replica{margin-top:36px}
+.hero-replica{padding-bottom:120px}
+.reference-dashboard.is-swapping .reference-dashboard-window,.reference-dashboard.is-swapping .reference-donut-card{animation:visual-swap .56s cubic-bezier(.22,.8,.28,1)}
+.reference-dashboard.is-swapping .reference-dashboard-back{animation:visual-back-swap .56s cubic-bezier(.22,.8,.28,1)}
+.reference-visual-1 .reference-dashboard-back{background:linear-gradient(135deg,#1e8ba0,#8fe9e2)}
+.reference-visual-1 .reference-bars i{background:#1d9caa}
+.reference-visual-1 .reference-bars i:nth-child(3n){background:#b8f24e}
+.reference-visual-1 .reference-kpis span:nth-child(1){border-top-color:#b8f24e}
+.reference-visual-1 .reference-kpis span:nth-child(2){border-top-color:#1d9caa}
+.reference-visual-1 .reference-kpis span:nth-child(3){border-top-color:#79d8f2}
+.reference-visual-1 .reference-donut-card .mini-donut{background:conic-gradient(#1d9caa 0 62%,#b8f24e 62% 86%,#edf6f6 86%)}
+.reference-visual-2 .reference-dashboard-back{background:linear-gradient(135deg,#bd6a2c,#f0c477)}
+.reference-visual-2 .reference-bars i{background:#bd6a2c}
+.reference-visual-2 .reference-bars i:nth-child(3n){background:#f0c477}
+.reference-visual-2 .reference-kpis span:nth-child(1){border-top-color:#f0c477}
+.reference-visual-2 .reference-kpis span:nth-child(2){border-top-color:#bd6a2c}
+.reference-visual-2 .reference-kpis span:nth-child(3){border-top-color:#eeb1a2}
+.reference-visual-2 .reference-donut-card .mini-donut{background:conic-gradient(#bd6a2c 0 55%,#f0c477 55% 86%,#f8eee6 86%)}
+@keyframes visual-swap{0%{opacity:1;transform:translateX(0) rotate(3deg) scale(1)}38%{opacity:0;transform:translateX(30px) rotate(6deg) scale(.94)}68%{opacity:0;transform:translateX(-18px) rotate(1deg) scale(1.02)}100%{opacity:1;transform:translateX(0) rotate(3deg) scale(1)}}
+@keyframes visual-back-swap{0%{opacity:.9;transform:rotate(-6deg) scale(1)}45%{opacity:.25;transform:rotate(-10deg) scale(.95)}100%{opacity:.9;transform:rotate(-6deg) scale(1)}}
+.testimonial-shell.is-switching .testimonial-quote{animation:review-copy-swap .68s cubic-bezier(.22,.8,.28,1)}
+.testimonial-shell.is-switching .testimonial-art{animation:review-art-swap .68s cubic-bezier(.22,.8,.28,1)}
+@keyframes review-copy-swap{0%{opacity:1;transform:translateX(0)}40%{opacity:0;transform:translateX(-22px)}65%{opacity:0;transform:translateX(22px)}100%{opacity:1;transform:translateX(0)}}
+@keyframes review-art-swap{0%{opacity:1;transform:translateX(0)}40%{opacity:0;transform:translateX(22px) scale(.96)}65%{opacity:0;transform:translateX(-22px) scale(1.02)}100%{opacity:1;transform:translateX(0)}}
+.atom-track-one{width:300px;height:300px;margin:-150px;animation-duration:78s}
+.atom-track-two{width:450px;height:450px;margin:-225px;animation-duration:98s}
+.atom-track-three{width:600px;height:600px;margin:-300px;animation-duration:120s}
+.atom-track-one .orbit-node{animation-duration:78s!important}
+.atom-track-two .orbit-node{animation-duration:98s!important}
+.atom-track-three .orbit-node{animation-duration:120s!important}
+@media(max-width:1050px){.hero-product-replica{margin-top:32px}.hero-replica{padding-bottom:105px}.atom-track-one{width:270px;height:270px;margin:-135px}.atom-track-two{width:420px;height:420px;margin:-210px}.atom-track-three{width:560px;height:560px;margin:-280px}}
+@media(max-width:820px){.hero-spacer{height:4px}.hero-product-replica{margin-top:28px}.hero-replica{padding-bottom:90px}.atom-track-one{width:230px;height:230px;margin:-115px}.atom-track-two{width:350px;height:350px;margin:-175px}.atom-track-three{width:470px;height:470px;margin:-235px}}
+@media(max-width:540px){.hero-spacer{height:2px}.hero-product-replica{margin-top:20px}.hero-replica{padding-bottom:70px}.atom-track-one{width:200px;height:200px;margin:-100px}.atom-track-two{width:300px;height:300px;margin:-150px}.atom-track-three{width:400px;height:400px;margin:-200px}}
