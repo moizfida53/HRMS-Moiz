@@ -258,13 +258,13 @@ export default function KineticHero({ onOpenTour }) {
     if (!event.currentTarget.contains(event.relatedTarget)) clearFocus();
   };
 
-  return <section className={`kh-hero ${paused ? 'is-paused' : ''} ${focused ? 'is-focused' : ''}`}>
+  return <section id="hrms" className={`kh-hero ${paused ? 'is-paused' : ''} ${focused ? 'is-focused' : ''}`}>
     <div className="kh-atmosphere" aria-hidden="true"><span className="kh-glow kh-glow-a" /><span className="kh-glow kh-glow-b" /><span className="kh-dust" /></div>
     <div className="container kh-inner">
       <p className="kh-sr" aria-live="polite">{activeFeature ? `Showing how ${activeFeature.full} works` : ''}</p>
       <div className="kh-copy">
         <span className="kh-eyebrow"><Sparkles size={13} /> 125k+ teams · Kuwait &amp; MENA</span>
-        <h1>Best HR software built for <span>modern businesses</span></h1>
+        <h2>Best HR software built for <span>modern businesses</span></h2>
         <p>Nine connected capabilities orbiting one source of truth. Hover any one to watch it work.</p>
       </div>
       {compact ? <div className="kh-mobile">
