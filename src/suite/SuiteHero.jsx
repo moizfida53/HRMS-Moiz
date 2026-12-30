@@ -44,6 +44,8 @@ export default function SuiteHero({ onOpenTour }) {
       node.style.setProperty('--my', `${(y * 100).toFixed(2)}%`);
       node.style.setProperty('--tx', `${((x - 0.5) * 6).toFixed(2)}deg`);
       node.style.setProperty('--ty', `${((0.5 - y) * 5).toFixed(2)}deg`);
+      node.style.setProperty('--px', `${((x - 0.5) * 18).toFixed(2)}px`);
+      node.style.setProperty('--py', `${((y - 0.5) * 14).toFixed(2)}px`);
     });
   };
 
@@ -54,6 +56,8 @@ export default function SuiteHero({ onOpenTour }) {
     node.style.setProperty('--my', '40%');
     node.style.setProperty('--tx', '0deg');
     node.style.setProperty('--ty', '0deg');
+    node.style.setProperty('--px', '0px');
+    node.style.setProperty('--py', '0px');
   };
 
   return (
@@ -74,6 +78,16 @@ export default function SuiteHero({ onOpenTour }) {
             onError={() => setBackdropFailed(true)}
           />
         )}
+        <div className="su-team-float" aria-hidden="true">
+          <img
+            className="su-team-image"
+            src="https://images.unsplash.com/photo-1758518731706-be5d5230e5a5?auto=format&fit=crop&fm=jpg&q=82&w=1600"
+            alt=""
+            loading="eager"
+            decoding="async"
+            referrerPolicy="no-referrer"
+          />
+        </div>
         <div className="su-scrim" />
         <div className="su-aurora su-aurora-a" />
         <div className="su-aurora su-aurora-b" />
