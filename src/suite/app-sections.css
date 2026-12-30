@@ -1,0 +1,34 @@
+/* One section per application. */
+.ap-section{--teal:#0E8A80;--deep:#075d58;--ink:#212322;--slate:#5c6866;--line:#d5e3e1;--tint:#eaf7f5;padding:96px 0;scroll-margin-top:40px;background:#fff;color:var(--ink)}
+.ap-section.is-flipped{background:#f2f7f6}
+.ap-section.is-deep{background:var(--deep);color:#fff}
+.ap-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:72px;align-items:center}
+.is-flipped .ap-copy{order:2}
+.ap-label{display:flex;align-items:baseline;gap:12px;margin:0 0 18px;padding-bottom:12px;border-bottom:2px solid currentColor;font-weight:700;font-size:13px}
+.ap-label span{font:800 28px 'Plus Jakarta Sans',sans-serif;color:var(--teal)}
+.is-deep .ap-label span{color:#9fe0d8}
+.ap-copy h2{margin:0 0 14px;font:800 clamp(28px,3.4vw,42px)/1.12 'Plus Jakarta Sans',sans-serif;letter-spacing:-.025em}
+.ap-intro{margin:0 0 22px;font-size:16px;line-height:1.65;color:var(--slate)}
+.is-deep .ap-intro,.is-deep .ap-copy dd{color:#d3ebe8}
+.ap-copy dl{margin:0 0 26px}
+.ap-copy dl div{display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px;padding:12px 0;border-top:1px solid var(--line);font-size:13.5px;line-height:1.5}
+.is-deep .ap-copy dl div{border-color:rgba(255,255,255,.2)}
+.ap-copy dt{font-weight:700}
+.ap-copy dd{margin:0;color:var(--slate)}
+.ap-button{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 20px;border:0;border-radius:4px;background:var(--ink);color:#fff;font:700 13px 'DM Sans',sans-serif;cursor:pointer;transition:background .2s ease}
+.ap-button:hover{background:var(--teal)}
+.is-deep .ap-button{background:#fff;color:var(--deep)}
+.ap-screen{min-width:0;color:var(--ink)}
+.ap-replay{display:flex;align-items:center;gap:6px;margin:12px 0 0 auto;padding:4px 0;border:0;background:none;color:var(--slate);font:500 12px 'DM Sans',sans-serif;cursor:pointer}
+.is-deep .ap-replay{color:#d3ebe8}
+/* hold the screen animation until it scrolls into view */
+.ap-section:not(.is-seen) .su-body{visibility:hidden}
+
+@media (max-width:900px){
+  .ap-section{padding:60px 0;scroll-margin-top:24px}
+  .ap-grid{grid-template-columns:minmax(0,1fr);gap:28px}
+  .is-flipped .ap-copy{order:0}
+}
+@media (max-width:540px){
+  .ap-copy dl div{grid-template-columns:minmax(0,1fr);gap:3px}
+}

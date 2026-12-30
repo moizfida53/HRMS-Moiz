@@ -1,0 +1,52 @@
+/* TMM suite hero: flat colour, hard rules and the logo's own corner shapes. */
+.su-hero{--teal:#0E8A80;--deep:#075d58;--ink:#212322;--slate:#5c6866;--line:#d5e3e1;padding:128px 0 64px;background:#fff;color:var(--ink)}
+.su-hero button{font-family:'DM Sans',sans-serif;cursor:pointer}
+.su-hero button:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+
+.su-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:56px;align-items:center;margin-bottom:44px}
+.su-copy h1{margin:0 0 22px;font:800 clamp(40px,6.2vw,76px)/1.02 'Plus Jakarta Sans',sans-serif;letter-spacing:-.045em}
+.su-copy h1 span{color:var(--teal)}
+.su-copy p{max-width:430px;margin:0 0 26px;font-size:17px;line-height:1.6;color:var(--slate)}
+.su-actions{display:flex;flex-wrap:wrap;align-items:center;gap:24px}
+.su-primary{height:48px;padding:0 26px;border:0;border-radius:4px 16px 4px 4px;background:var(--teal);color:#fff;font-weight:700;font-size:14px;transition:background .2s ease}
+.su-primary:hover{background:var(--deep)}
+.su-link{padding:4px 0;border:0;border-bottom:2px solid var(--ink);background:none;color:var(--ink);font-weight:700;font-size:14px}
+
+/* the preview sits on a solid teal block, cut like the logo's upper bracket */
+.su-stage{min-width:0;padding:24px 24px 14px;background:var(--deep);border-radius:6px 56px 6px 6px}
+.su-caption{display:flex;align-items:center;gap:16px;margin-top:12px;color:#fff;font-size:12.5px}
+.su-caption span{flex:1;min-width:0}
+.su-caption button{display:inline-flex;flex:none;align-items:center;gap:5px;padding:4px 0;border:0;background:none;color:#fff;font-size:12px;font-weight:700}
+
+/* numbered index of the suite */
+.su-index{display:grid;grid-template-columns:1.5fr repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.su-index button{position:relative;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;gap:14px;min-width:0;min-height:92px;padding:12px 14px 14px;border:0;background:#fff;color:var(--ink);text-align:left;transition:background .2s ease,color .2s ease}
+.su-index button:hover{background:#eaf7f5}
+.su-index small{font-size:12px;color:var(--slate)}
+.su-index b{font-size:13.5px;line-height:1.25}
+.su-index .su-flagship{grid-row:span 2;background:var(--teal);color:#fff;justify-content:flex-end;gap:6px;padding:18px}
+.su-index .su-flagship small{margin-bottom:auto;color:#fff}
+.su-index .su-flagship b{font:800 34px 'Plus Jakarta Sans',sans-serif}
+.su-index .su-flagship span{font-size:12.5px;line-height:1.5}
+.su-index button.is-active:not(.su-flagship){background:var(--ink);color:#fff}
+.su-index button.is-active:not(.su-flagship) small{color:#b9c6c4}
+.su-index i{position:absolute;left:0;right:0;bottom:0;height:4px;background:var(--teal);transform-origin:left;animation:su-timer var(--time) linear both}
+.su-index .su-flagship i{background:var(--ink)}
+.su-hero.is-paused .su-index i{animation-play-state:paused}
+@keyframes su-timer{from{transform:scaleX(0)}}
+
+@media (max-width:900px){
+  .su-hero{padding:104px 0 48px}
+  .su-top{grid-template-columns:minmax(0,1fr);gap:30px;margin-bottom:24px}
+  .su-stage{padding:14px 14px 10px;border-radius:6px 40px 6px 6px}
+  .su-index{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .su-index button{min-height:76px}
+  .su-index .su-flagship{grid-row:auto;grid-column:1/-1}
+}
+@media (max-width:540px){
+  .su-hero{padding-top:92px}
+  .su-copy p{font-size:15px}
+}
+@media (prefers-reduced-motion:reduce){
+  .su-index i{animation:none}
+}
