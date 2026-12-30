@@ -6,6 +6,7 @@ import './kinetic-hero.css';
 const ORBIT_SECONDS = 54;
 const INTENT_DELAY = 180;
 const RETURN_MS = 900;
+const logoWord = <span className="kh-logo-word">TMM<em>HR &amp; Payroll</em></span>;
 
 function FeatureWindow({ feature, paused }) {
   const bodyRef = useRef(null);
@@ -102,7 +103,7 @@ function FeatureWindow({ feature, paused }) {
       </div>
       <div className="kh-toast" data-visible={state.toast ? 'true' : 'false'}>{state.toast && <><Check size={12} /> {state.toast}</>}</div>
       <span className={`kh-cursor ${cursor.visible ? 'is-visible' : ''} ${cursor.click ? 'is-clicking' : ''}`} style={{ transform: `translate3d(${cursor.x}px, ${cursor.y}px, 0)` }} aria-hidden="true">
-        <svg width="18" height="22" viewBox="0 0 18 22"><path d="M1.5 1.5 L1.5 17.5 L6 13.4 L8.7 19.6 L11.2 18.4 L8.5 12.4 L14.4 12 Z" fill="#0A0A0B" stroke="#00FF9D" strokeWidth="1.5" strokeLinejoin="round" /></svg>
+        <svg width="18" height="22" viewBox="0 0 18 22"><path d="M1.5 1.5 L1.5 17.5 L6 13.4 L8.7 19.6 L11.2 18.4 L8.5 12.4 L14.4 12 Z" fill="#212322" stroke="#FFFFFF" strokeWidth="1.5" strokeLinejoin="round" /></svg>
         <span className="kh-cursor-ring" />
       </span>
     </div>
@@ -143,7 +144,7 @@ export default function KineticHero({ onOpenTour }) {
       const theta = angle + (itemIndex / total) * Math.PI * 2;
       const depth = (Math.sin(theta) + 1) / 2;
       el.style.transform = `translate3d(${cx + Math.cos(theta) * rx}px, ${cy + Math.sin(theta) * ry}px, 0) translate(-50%, -50%) scale(${(0.9 + depth * 0.12).toFixed(3)})`;
-      el.style.opacity = String(0.42 + depth * 0.58);
+      el.style.opacity = String(0.62 + depth * 0.38);
       el.style.zIndex = String(Math.round(depth * 10));
       el.style.filter = depth < 0.32 ? `blur(${((0.32 - depth) * 1.8).toFixed(2)}px)` : 'none';
     });
@@ -160,7 +161,7 @@ export default function KineticHero({ onOpenTour }) {
       if (!el) return;
       el.style.zIndex = '6';
       el.style.filter = 'none';
-      el.style.opacity = itemIndex === focusIndex ? '1' : '0.5';
+      el.style.opacity = itemIndex === focusIndex ? '1' : '0.75';
       if (itemIndex === focusIndex) {
         el.style.transform = `translate3d(${box.width / 2}px, ${box.height * 0.045}px, 0) translate(-50%, 0) scale(1.12)`;
         return;
@@ -267,7 +268,7 @@ export default function KineticHero({ onOpenTour }) {
         <p>Nine connected capabilities orbiting one source of truth. Hover any one to watch it work.</p>
       </div>
       {compact ? <div className="kh-mobile">
-        <div className="kh-mobile-nucleus"><img src="/tmm-logo-light.svg" alt="TMM HR & Payroll" /></div>
+        <div className="kh-mobile-nucleus"><img src="/tmm-logo-dark.svg" alt="" />{logoWord}</div>
         <div className="kh-mobile-chips" role="tablist" aria-label="TMM capabilities">
           {heroFeatures.map((feature) => {
             const Icon = feature.icon;
@@ -285,8 +286,8 @@ export default function KineticHero({ onOpenTour }) {
       >
         <div className="kh-orbit-ring" aria-hidden="true" />
         <div className="kh-nucleus" aria-hidden={activeFeature ? 'true' : 'false'}>
-          <div className="kh-logo-wrap"><img src="/tmm-logo-light.svg" alt="TMM" /></div>
-          <span className="kh-logo-word">TMM<em>HR &amp; Payroll</em></span>
+          <div className="kh-logo-wrap"><img src="/tmm-logo-dark.svg" alt="" /></div>
+          {logoWord}
         </div>
         {heroFeatures.map((feature, itemIndex) => {
           const Icon = feature.icon;
