@@ -1,87 +1,48 @@
 import { useState } from 'react';
-import { ArrowDown, ArrowUpRight, Check, Pause, Play } from 'lucide-react';
+import { Pause, Play } from 'lucide-react';
 import { suiteApps } from './apps';
-import SuiteScene from './SuiteScene';
+import AppWindow from './AppWindow';
 import './suite-hero.css';
 
-const pillars = ['Technology', 'Management', 'Mobility'];
-
-function tilt(event) {
-  if (event.pointerType !== 'mouse') return;
-  const box = event.currentTarget.getBoundingClientRect();
-  event.currentTarget.style.setProperty('--ry', `${((event.clientX - box.left) / box.width - 0.5) * 7}deg`);
-  event.currentTarget.style.setProperty('--rx', `${(0.5 - (event.clientY - box.top) / box.height) * 6}deg`);
-}
-
-function resetTilt(event) {
-  event.currentTarget.style.setProperty('--rx', '0deg');
-  event.currentTarget.style.setProperty('--ry', '0deg');
-}
+const scrollTo = (id) => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
+const sectionId = (app) => (app.id === 'hrms' ? 'hrms' : `app-${app.id}`);
 
 export default function SuiteHero({ onOpenTour }) {
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
   const app = suiteApps[index];
-  const [flagship, ...others] = suiteApps;
-  const FlagshipIcon = flagship.icon;
-  const AppIcon = app.icon;
 
   return <section className={`su-hero ${paused ? 'is-paused' : ''}`}>
     <div className="container">
-      <header className="su-copy">
-        <span className="su-eyebrow">TMM · One company, nine business applications</span>
-        <h1>{pillars.map((word, i) => <span className="su-word" style={{ '--i': i }} key={word}><em>{word[0]}</em>{word.slice(1)}{i === 0 ? ',' : ''}{i === 1 ? ' &' : ''}{' '}</span>)}</h1>
-        <p>Software that runs your whole operation, with <b>HRMS at its heart</b>.</p>
-      </header>
-
-      <div className="su-grid">
-        <nav className="su-dock" aria-label="TMM applications">
-          <button type="button" className={`su-flagship ${index === 0 ? 'is-active' : ''}`} aria-pressed={index === 0} onClick={() => setIndex(0)}>
-            <span className="su-flag-head"><span className="su-icon"><FlagshipIcon size={22} /></span><span><b>{flagship.name}</b><small>{flagship.tag}</small></span><em>Flagship</em></span>
-            <span className="su-parts">{flagship.parts.map((part) => <i key={part}>{part}</i>)}<i>and more</i></span>
-          </button>
-          <div className="su-apps">
-            {others.map((item, i) => {
-              const Icon = item.icon;
-              const active = index === i + 1;
-              return <button type="button" key={item.id} className={active ? 'is-active' : ''} aria-pressed={active} aria-label={item.name} onClick={() => setIndex(i + 1)}>
-                <Icon size={17} /><span>{item.short || item.name}</span>
-              </button>;
-            })}
+      <div className="su-top">
+        <div className="su-copy">
+          <h1>Technology,<br />Management<br />&amp; Mobility<span>.</span></h1>
+          <p>TMM builds the software businesses run on every day, from the HR office to the shop counter and the work site. HRMS is where it starts.</p>
+          <div className="su-actions">
+            <button type="button" className="su-primary" onClick={() => scrollTo('hrms')}>Explore HRMS</button>
+            <button type="button" className="su-link" onClick={onOpenTour}>Open product tour</button>
           </div>
-        </nav>
+        </div>
 
-        <div className="su-stage" onPointerMove={tilt} onPointerLeave={resetTilt}>
-          <div className="su-device">
-            <div className="su-window">
-              <div className="su-bar"><img src="/tmm-logo-dark.svg" alt="" /><b>{app.name}</b><small>Sample preview</small></div>
-              <div className="su-body" key={app.id}>
-                <h2><AppIcon size={16} /> {app.screen}</h2>
-                <SuiteScene app={app} />
-              </div>
-              {/* The progress bar doubles as the auto-advance timer, so pausing keeps its place. */}
-              <i className="su-progress" key={`progress-${app.id}`} style={{ '--time': app.id === 'hrms' ? '8s' : '5s' }} onAnimationEnd={() => setIndex((index + 1) % suiteApps.length)} />
-            </div>
-            <div className="su-phone" aria-hidden="true">
-              <span className="su-notch" />
-              <div key={app.id}>
-                <span className="su-phone-icon"><AppIcon size={22} /></span>
-                <b>{app.short || app.name}</b>
-                <span className="su-alert"><Check size={11} /> {app.alert}</span>
-              </div>
-            </div>
-          </div>
+        <div className="su-stage">
+          <AppWindow app={app} />
           <div className="su-caption">
             <span aria-live={paused ? 'polite' : 'off'}>{app.tag}</span>
-            <button type="button" aria-pressed={paused} onClick={() => setPaused((value) => !value)}>{paused ? <Play size={13} /> : <Pause size={13} />} {paused ? 'Play' : 'Pause'}</button>
+            <button type="button" onClick={() => scrollTo(sectionId(app))}>View section</button>
+            <button type="button" aria-pressed={paused} onClick={() => setPaused((value) => !value)}>{paused ? <Play size={12} /> : <Pause size={12} />} {paused ? 'Play' : 'Pause'}</button>
           </div>
         </div>
       </div>
 
-      <div className="su-actions">
-        <button type="button" className="su-cta" onClick={() => document.getElementById('hrms')?.scrollIntoView({ behavior: 'smooth' })}>Explore HRMS <ArrowDown size={15} /></button>
-        <button type="button" className="su-ghost" onClick={onOpenTour}>Open product tour <ArrowUpRight size={15} /></button>
-      </div>
+      <nav className="su-index" aria-label="TMM applications">
+        {suiteApps.map((item, i) => <button type="button" key={item.id} className={`${i === 0 ? 'su-flagship' : ''} ${index === i ? 'is-active' : ''}`} aria-pressed={index === i} onClick={() => setIndex(i)}>
+          <small>{String(i + 1).padStart(2, '0')}</small>
+          <b>{item.short || item.name}</b>
+          {i === 0 && <span>{item.parts.join(', ')} and more</span>}
+          {/* The progress line doubles as the auto-advance timer, so pausing keeps its place. */}
+          {index === i && <i style={{ '--time': i === 0 ? '8s' : '5s' }} onAnimationEnd={() => setIndex((i + 1) % suiteApps.length)} />}
+        </button>)}
+      </nav>
     </div>
   </section>;
 }

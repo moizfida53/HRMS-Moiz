@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { ArrowUpRight, Check, Pause, Play, Sparkles } from 'lucide-react';
 import { heroFeatures } from './heroFeatures';
+import { hexCorners, pointOnPolygon } from './polygonPath';
 import './kinetic-hero.css';
 
 const ORBIT_SECONDS = 54;
@@ -115,6 +116,7 @@ export default function KineticHero({ onOpenTour }) {
   const [paused, setPaused] = useState(false);
   const [compact, setCompact] = useState(false);
   const stageRef = useRef(null);
+  const ringRef = useRef(null);
   const itemRefs = useRef([]);
   const angleRef = useRef(0);
   const rafRef = useRef(0);
@@ -137,16 +139,16 @@ export default function KineticHero({ onOpenTour }) {
     const total = heroFeatures.length;
     const cx = box.width / 2;
     const cy = box.height / 2;
-    const rx = Math.min(box.width * 0.37, 440);
-    const ry = box.height * 0.36;
+    const corners = hexCorners(cx, cy, Math.min(box.width * 0.39, 450), box.height * 0.37);
+    ringRef.current?.setAttribute('points', corners.map((corner) => corner.join(',')).join(' '));
     itemRefs.current.forEach((el, itemIndex) => {
       if (!el) return;
-      const theta = angle + (itemIndex / total) * Math.PI * 2;
-      const depth = (Math.sin(theta) + 1) / 2;
-      el.style.transform = `translate3d(${cx + Math.cos(theta) * rx}px, ${cy + Math.sin(theta) * ry}px, 0) translate(-50%, -50%) scale(${(0.9 + depth * 0.12).toFixed(3)})`;
+      const [x, y] = pointOnPolygon(corners, angle / (Math.PI * 2) + itemIndex / total);
+      const depth = Math.min(1, Math.max(0, (y - cy) / (box.height * 0.74) + 0.5));
+      el.style.transform = `translate3d(${x}px, ${y}px, 0) translate(-50%, -50%) scale(${(0.92 + depth * 0.08).toFixed(3)})`;
       el.style.opacity = String(0.62 + depth * 0.38);
       el.style.zIndex = String(Math.round(depth * 10));
-      el.style.filter = depth < 0.32 ? `blur(${((0.32 - depth) * 1.8).toFixed(2)}px)` : 'none';
+      el.style.filter = 'none';
     });
   }, []);
 
@@ -284,7 +286,7 @@ export default function KineticHero({ onOpenTour }) {
         onClick={(event) => { if (!event.target.closest('.kh-node') && !event.target.closest('.kh-window')) clearFocus(); }}
         onKeyDown={(event) => { if (event.key === 'Escape') clearFocus(); }}
       >
-        <div className="kh-orbit-ring" aria-hidden="true" />
+        <svg className="kh-orbit-ring" aria-hidden="true"><defs><marker id="kh-corner" markerWidth="10" markerHeight="10" refX="5" refY="5" markerUnits="userSpaceOnUse"><rect x="1.5" y="1.5" width="7" height="7" /></marker></defs><polygon ref={ringRef} markerStart="url(#kh-corner)" markerMid="url(#kh-corner)" markerEnd="url(#kh-corner)" /></svg>
         <div className="kh-nucleus" aria-hidden={activeFeature ? 'true' : 'false'}>
           <div className="kh-logo-wrap"><img src="/tmm-logo-dark.svg" alt="" /></div>
           {logoWord}
