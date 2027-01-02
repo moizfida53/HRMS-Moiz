@@ -18,6 +18,7 @@ import KineticHero from './KineticHero.jsx';
 import AppsMenu from './nav/AppsMenu.jsx';
 import SuiteHero from './suite/SuiteHero.jsx';
 import AppSections from './suite/AppSections.jsx';
+import IntroSplash from './intro/IntroSplash.jsx';
 
 const modules = [
   { id: 'workforce', label: 'Workforce', icon: UsersRound, kicker: 'People, organized', title: 'A living employee record for every person, every company.', body: 'Keep profiles, Kuwait compliance, documents, transfers, announcements, assets, and org structure in one calm workspace.', metrics: ['50 employees', '8 companies', '39 docs to upload'], color: 'violet' },
@@ -133,4 +134,4 @@ function PriceCard({ name, desc, price, features, featured, onClick }) { return 
 
 function ArrowRightSmall() { return <span className="arrow-right-small">→</span>; }
 
-createRoot(document.getElementById('root')).render(<StrictMode><App /></StrictMode>);
+createRoot(document.getElementById('root')).render(<StrictMode><IntroSplash /><App /></StrictMode>);
